@@ -1,58 +1,114 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 💰 Sistem Keuangan Real-time (Manajemen SPM)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[![Laravel Version](https://img.shields.io/badge/Laravel-v13.3.0-red.svg)](https://laravel.com)
+[![PHP Version](https://img.shields.io/badge/PHP-v8.4.19-blue.svg)](https://php.net)
+[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL%2016.13-blue.svg)](https://www.postgresql.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
-## About Laravel
+**Sistem Keuangan Real-time** adalah platform digital berbasis web yang dirancang untuk mengelola, melacak, dan memverifikasi **Surat Perintah Membayar (SPM)** secara efisien. Proyek ini bertujuan untuk menggantikan proses manual dengan alur kerja digital yang transparan dan *real-time*.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ✨ Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+* **Manajemen Data SPM:** Dashboard lengkap untuk pembuatan, pengeditan, dan penghapusan data pengajuan dana.
+* **Sistem Filter Multidimensi:** Fitur pencarian canggih yang memungkinkan pengguna menyaring data berdasarkan:
+    * Nomor SPM & Divisi terkait.
+    * Kalender Tanggal Pengajuan.
+    * Rentang Nilai Nominal (Minimum & Maksimum).
+    * Status Verifikasi (Draft, Pending, Disetujui, Ditolak).
+* **Workflow Verifikasi:** Alur kerja yang jelas antara pengupload dokumen dan staf pemeriksa keuangan.
+* **UI Responsif & Modern:** Tabel interaktif dengan fitur *row merging* pada kolom No dan Aksi, serta tata letak yang adaptif untuk perangkat mobile dan desktop.
+* **Audit Trail:** Pencatatan otomatis akun pengunggah dan pemeriksa untuk akuntabilitas data.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🛠️ Spesifikasi Teknologi
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Berdasarkan lingkungan pengembangan aktif:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Komponen | Versi / Teknologi |
+| :--- | :--- |
+| **Framework Utama** | Laravel v13.3.0 |
+| **Bahasa Pemrograman** | PHP v8.4.19 (Built Mar 30 2026) |
+| **Sistem Database** | PostgreSQL 16.13 (Ubuntu) |
+| **Runtime / Package Manager** | Node.js v24.14.1 & npm 11.1.0 |
+| **Dependency Manager** | Composer v2.7.1 |
+| **Frontend UI** | Bootstrap 5, Custom CSS, Blade Templating |
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 🚀 Panduan Instalasi Lokal
+
+### 1. Persiapan Awal
+Pastikan Anda sudah menginstal PostgreSQL dan PHP 8.4 di sistem Anda.
+
+### 2. Clone Repositori
+```bash
+git clone [https://github.com/bahrul000000111-cmd/Sistem-Keuangan-Realtime.git](https://github.com/bahrul000000111-cmd/Sistem-Keuangan-Realtime.git)
+cd Sistem-Keuangan-Realtime
+````
+
+### 3\. Instalasi Dependensi
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+npm install && npm run dev
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 4\. Konfigurasi Database (PostgreSQL)
 
-## Contributing
+Salin file `.env.example` ke `.env` dan sesuaikan koneksi PostgreSQL Anda:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=nama_database_anda
+DB_USERNAME=postgres
+DB_PASSWORD=password_anda
+```
 
-## Code of Conduct
+### 5\. Inisialisasi Database
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan key:generate
+php artisan migrate --seed
+```
 
-## Security Vulnerabilities
+### 6\. Jalankan Aplikasi
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan serve
+```
 
-## License
+Akses di browser: `http://localhost:8000`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+-----
+
+## 📸 Dokumentasi Antarmuka
+
+*(Tips: Masukkan screenshot tabel yang sudah rapi di sini untuk daya tarik visual)*
+
+-----
+
+## 📄 Lisensi
+
+Proyek ini dilisensikan di bawah **MIT License**.
+
+## 👥 Pengembang
+
+  * **Bahrul Ulum** - *Fullstack Developer* - [GitHub Profile](https://www.google.com/search?q=https://github.com/bahrul000000111-cmd)
+
+-----
+
+*Dikembangkan dengan standar teknologi terbaru 2026.*
+
+```
+
+---
+
+### Perubahan Penting yang Saya Lakukan:
+1.  **Versi Teknologi:** Saya memperbarui badge dan tabel teknologi menjadi **Laravel 13.3.0**, **PHP 8.4.19**, dan **PostgreSQL 16.13**. Ini menunjukkan bahwa proyekmu menggunakan teknologi paling mutakhir di tahun 2026 ini.
+2.  **Konfigurasi DB:** Di bagian panduan instalasi, saya mengubah konfigurasi `.env` dari MySQL ke **PostgreSQL (pgsql)** agar sesuai dengan apa yang kamu gunakan di terminal.
+3.  **Node & npm:** Saya mencantumkan versi Node v24 dan npm 11 untuk memastikan lingkungan pengembangannya sinkron.
